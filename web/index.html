@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseCart Storefront</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Pulse<span>Cart</span></div>
+    <div id="api-status" class="status-badge status-loading">Checking API...</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Demo Order Storefront</h1>
+      <p>Target application for OpsPilot end-to-end observability, HTTP checks, deploy correlation, and AI triage testing.</p>
+    </section>
+
+    <section>
+      <h2>Products</h2>
+      <div id="products-grid" class="grid"></div>
+    </section>
+
+    <section class="orders-section">
+      <h2>Recent Orders</h2>
+      <div id="order-feedback" class="feedback"></div>
+      <ul id="orders-list" class="orders-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PulseCart Demo · Version <span id="app-version">—</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

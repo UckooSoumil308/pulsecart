@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: pulsecart-api
+    runtime: docker
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_VERSION
+        value: "1.0.0"
+      - key: ENABLE_CHAOS
+        value: "false"
+      - key: PRIVATE_CHECK_TOKEN
+        sync: false
+      - key: OPSPILOT_WEBHOOK_SECRET
+        sync: false
+      - key: CHAOS_KEY
+        sync: false

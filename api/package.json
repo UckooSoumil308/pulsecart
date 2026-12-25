@@ -1,0 +1,15 @@
+{
+  "name": "pulsecart-api",
+  "version": "1.0.0",
+  "description": "PulseCart Order API & OpsPilot target test service",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,45 @@
+services:
+  api:
+    build:
+      context: ./api
+    image: pulsecart-api:latest
+    container_name: pulsecart-api
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: "4000"
+      NODE_ENV: "${NODE_ENV:-development}"
+      APP_VERSION: "${APP_VERSION:-1.0.0}"
+      PRIVATE_CHECK_TOKEN: "${PRIVATE_CHECK_TOKEN:-pulsecart-local-bearer-token-32chars}"
+      OPSPILOT_WEBHOOK_SECRET: "${OPSPILOT_WEBHOOK_SECRET:-pulsecart-opspilot-hmac-secret-32chars}"
+      ENABLE_CHAOS: "${ENABLE_CHAOS:-true}"
+      CHAOS_KEY: "${CHAOS_KEY:-pulsecart-chaos-test-key}"
+    # Memory + swap cap equal so /chaos/oom hits a real Linux OOM kill (exit 137) quickly.
+    mem_limit: 128m
+    memswap_limit: 128m
+    # Change to "no" if you want to inspect a stopped OOM/crash container without auto-restart.
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ./worker
+    image: pulsecart-worker:latest
+    container_name: pulsecart-worker
+    environment:
+      APP_VERSION: "${APP_VERSION:-1.0.0}"
+      WORKER_MODE: "${WORKER_MODE:-normal}"
+    mem_limit: 64m
+    memswap_limit: 64m
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+    image: pulsecart-web:latest
+    container_name: pulsecart-web
+    ports:
+      - "4173:80"
+    depends_on:
+      - api
+    mem_limit: 64m
+    restart: unless-stopped
