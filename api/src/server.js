@@ -84,7 +84,7 @@ app.get('/health', async (_req, res) => {
   if (chaosState.delayMs > 0) {
     await sleep(chaosState.delayMs);
   }
-  if (true /* SIMULATED_BAD_DEPLOY */ || chaosState.failMode) {
+  if (chaosState.failMode) {
     return res.status(500).json({
       status: 'degraded',
       error: 'chaos_fail_enabled',
